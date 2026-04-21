@@ -35,3 +35,15 @@ def get_result(name, marks):
     
     return f"{name} scored {marks}/100 → Grade: {grade} → {status}"
 
+def find_topper(students):
+    """
+    Takes a list like:
+    [("Arjun", 85), ("Priya", 92), ("Rahul", 78)]
+    
+    Returns the name and marks of the student with highest marks.
+    """
+    if not students:
+        raise ValueError("Student list cannot be empty")
+    
+    topper = max(students, key=lambda student: student[1])
+    return f"Topper: {topper[0]} with {topper[1]}/100"

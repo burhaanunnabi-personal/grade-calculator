@@ -47,3 +47,21 @@ def test_get_result_fail():
     result = get_result("Priya", 30)
     assert "Priya" in result
     assert "FAIL" in result
+
+    # --- Testing find_topper ---
+from grades import find_topper
+
+def test_find_topper():
+    students = [("Arjun", 85), ("Priya", 92), ("Rahul", 78)]
+    result = find_topper(students)
+    assert "Priya" in result   # Priya has highest marks
+    assert "92" in result
+
+def test_topper_single_student():
+    students = [("Vikram", 70)]
+    result = find_topper(students)
+    assert "Vikram" in result
+
+def test_empty_list():
+    with pytest.raises(ValueError):
+        find_topper([])
